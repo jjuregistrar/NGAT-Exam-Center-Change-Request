@@ -736,22 +736,6 @@
               </div>
             </div>
           </div>
-
-          <div class="form-group">
-            <label for="reason" class="form-label required">
-              <i class="fas fa-comment-alt"></i> Reason for Change Request
-            </label>
-            <textarea id="reason" name="reason" class="form-input" 
-                      placeholder="Please provide a detailed reason for requesting the exam center change..."
-                      rows="4" maxlength="500" required></textarea>
-            <div class="character-counter" id="reasonCount">
-              <span>0/500 characters</span>
-              <span>Minimum 20 characters required</span>
-            </div>
-            <div class="error-message" id="reasonError">
-              <i class="fas fa-exclamation-circle"></i> Please provide a valid reason (minimum 20 characters)
-            </div>
-          </div>
         </div>
 
         <!-- Declaration Section -->
@@ -813,7 +797,7 @@
   </div>
 
   <script>
-    // CONFIGURATION - Update this with your deployed Apps Script URL
+    // CONFIGURATION - Update with your Apps Script URL
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwVqMsvrmtulFSzs_pYhmQ0c6jYZEkviUuSvtI3XBbFop3jVk9KZn0Jx67GC03lxZt3/exec';
     
     // DOM Elements
@@ -821,8 +805,6 @@
     const submitBtn = document.getElementById('submitBtn');
     const loadingSpinner = document.getElementById('loadingSpinner');
     const responseMessage = document.getElementById('responseMessage');
-    const reasonTextarea = document.getElementById('reason');
-    const reasonCount = document.getElementById('reasonCount');
     const declarationCheckbox = document.getElementById('declaration');
     const genderRadioContainers = document.querySelectorAll('.radio-container');
     const genderInput = document.getElementById('gender');
@@ -842,9 +824,6 @@
     
     // Set up event listeners
     function setupEventListeners() {
-      // Character counter for reason
-      reasonTextarea.addEventListener('input', updateCharacterCount);
-      
       // Gender radio buttons
       genderRadioContainers.forEach(container => {
         container.addEventListener('click', () => {
@@ -857,7 +836,7 @@
       });
       
       // Real-time validation
-      const fields = ['fullName', 'ngatUsername', 'gender', 'phoneNumber', 'previousCenter', 'selectedCenter', 'reason'];
+      const fields = ['fullName', 'ngatUsername', 'gender', 'phoneNumber', 'previousCenter', 'selectedCenter'];
       fields.forEach(fieldId => {
         const field = document.getElementById(fieldId);
         if (field) {
@@ -877,43 +856,9 @@
       form.addEventListener('submit', handleSubmit);
     }
     
-    // Update character count
-    function updateCharacterCount() {
-      const length = reasonTextarea.value.length;
-      const percentage = Math.min((length / 500) * 100, 100);
-      
-      if (reasonCount) {
-        reasonCount.querySelector('span').textContent = `${length}/500 characters`;
-        const progressBar = reasonCount.nextElementSibling;
-        if (progressBar && progressBar.classList.contains('counter-progress')) {
-          progressBar.querySelector('.counter-fill').style.width = `${percentage}%`;
-          
-          // Update color based on length
-          if (length > 450) {
-            progressBar.querySelector('.counter-fill').style.backgroundColor = 'var(--warning)';
-          } else if (length > 500) {
-            progressBar.querySelector('.counter-fill').style.backgroundColor = 'var(--danger)';
-          } else {
-            progressBar.querySelector('.counter-fill').style.backgroundColor = 'var(--secondary)';
-          }
-        }
-        
-        // Auto-validate if content is long enough
-        if (length >= 20) {
-          validateField('reason');
-        }
-      }
-    }
-    
-    // Email validation helper
-    function validateEmail(email) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      return emailRegex.test(email);
-    }
-    
     // Phone validation helper
     function validatePhone(phone) {
-      // Accept various phone formats
+      // Accept various phone formats including Ethiopian numbers
       const phoneRegex = /^[\+]?[0-9\s\-\(\)]{8,20}$/;
       return phoneRegex.test(phone);
     }
@@ -984,19 +929,6 @@
           updateFieldUI(fieldId, isValid, message);
           break;
           
-        case 'reason':
-          const reasonField = document.getElementById('reason');
-          const reasonValue = reasonField.value.trim();
-          if (!reasonValue || reasonValue.length < 20) {
-            isValid = false;
-            message = 'Reason must be at least 20 characters';
-          } else if (reasonValue.length > 500) {
-            isValid = false;
-            message = 'Reason cannot exceed 500 characters';
-          }
-          updateFieldUI(fieldId, isValid, message);
-          break;
-          
         case 'declaration':
           if (!declarationCheckbox.checked) {
             isValid = false;
@@ -1040,7 +972,7 @@
     function validateForm() {
       let isValid = true;
       
-      ['fullName', 'ngatUsername', 'gender', 'phoneNumber', 'previousCenter', 'selectedCenter', 'reason', 'declaration'].forEach(fieldId => {
+      ['fullName', 'ngatUsername', 'gender', 'phoneNumber', 'previousCenter', 'selectedCenter', 'declaration'].forEach(fieldId => {
         if (!validateField(fieldId)) {
           isValid = false;
         }
@@ -1068,7 +1000,6 @@
         phoneNumber: document.getElementById('phoneNumber').value.trim(),
         previousCenter: document.getElementById('previousCenter').value,
         selectedCenter: document.getElementById('selectedCenter').value,
-        reason: document.getElementById('reason').value.trim(),
         declaration: declarationCheckbox.checked ? 'Accepted' : 'Not Accepted'
       };
       
@@ -1082,16 +1013,15 @@
         const response = await submitToGoogleAppsScript(formData);
         
         if (response.ok) {
-          showResponse('✅ Your exam center change request has been submitted successfully! You will receive a confirmation email.', 'success');
+          showResponse('✅ Your exam center change request has been submitted successfully! Request ID: ' + response.requestId, 'success');
           
           // Reset form after success
           setTimeout(() => {
             form.reset();
             genderRadioContainers.forEach(c => c.classList.remove('selected'));
             genderInput.value = '';
-            updateCharacterCount();
             showResponse('', 'success');
-          }, 5000);
+          }, 8000);
           
           // Add success animation
           document.querySelector('.form-container').classList.add('success-animation');
@@ -1161,7 +1091,7 @@
     // Test endpoint connection
     async function testEndpointConnection() {
       try {
-        const response = await fetch(`${https://script.google.com/macros/s/AKfycbwVqMsvrmtulFSzs_pYhmQ0c6jYZEkviUuSvtI3XBbFop3jVk9KZn0Jx67GC03lxZt3/exec}?test=true`);
+        const response = await fetch(`${APPS_SCRIPT_URL}?test=true`);
         const result = await response.json();
         console.log('✅ Endpoint connection:', result.ok ? 'OK' : 'Failed');
       } catch (error) {
