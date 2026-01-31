@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jigjiga University - NGAT Exam Center Change Request</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --secondary: #059669;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --light: #f8fafc;
+      --dark: #1e293b;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --university-blue: #1e3a8a;
+      --university-gold: #f59e0b;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* University Header */
+    .university-header {
+      background: linear-gradient(135deg, var(--university-blue) 0%, #1e3a8a 100%);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .university-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--university-gold), #fbbf24);
+    }
+
+    .university-header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .university-header h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 20px;
+    }
+
+    .university-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Form Container */
+    .form-container {
+      background: white;
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+
+    .form-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, var(--university-blue), var(--university-gold));
+    }
+
+    /* Form Sections */
+    .form-section {
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 2px solid var(--gray-100);
+    }
+
+    .form-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gray-200);
+    }
+
+    .section-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--university-blue), var(--primary));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--university-blue);
+    }
+
+    .section-description {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+      margin-top: 5px;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--gray-800);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-label.required::after {
+      content: '*';
+      color: var(--danger);
+      font-size: 1.2rem;
+      margin-left: 4px;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-family: inherit;
+      background-color: white;
+      color: var(--dark);
+      transition: var(--transition);
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--university-blue);
+      box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1);
+    }
+
+    .form-input.error,
+    .form-select.error {
+      border-color: var(--danger);
+      background-color: rgba(220, 38, 38, 0.02);
+    }
+
+    .form-input.success {
+      border-color: var(--secondary);
+    }
+
+    /* Radio Button Groups */
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .radio-option {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .radio-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--gray-100);
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .radio-container:hover {
+      border-color: var(--gray-300);
+      background: var(--gray-200);
+    }
+
+    .radio-container.selected {
+      border-color: var(--university-blue);
+      background: rgba(30, 64, 175, 0.05);
+    }
+
+    .radio-container input {
+      display: none;
+    }
+
+    .radio-checkmark {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--gray-400);
+      border-radius: 50%;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .radio-container.selected .radio-checkmark {
+      border-color: var(--university-blue);
+      background: var(--university-blue);
+    }
+
+    .radio-checkmark::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .radio-container.selected .radio-checkmark::after {
+      opacity: 1;
+    }
+
+    .radio-label {
+      font-weight: 600;
+      color: var(--gray-800);
+      flex: 1;
+    }
+
+    /* Declaration Section */
+    .declaration-section {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px solid var(--university-gold);
+      border-radius: var(--radius-sm);
+      padding: 25px;
+      margin: 30px 0;
+    }
+
+    .declaration-title {
+      color: var(--university-blue);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .declaration-text {
+      color: var(--gray-800);
+      line-height: 1.8;
+      margin-bottom: 20px;
+      padding-left: 20px;
+      border-left: 3px solid var(--university-gold);
+    }
+
+    .declaration-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      cursor: pointer;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--gray-200);
+      transition: var(--transition);
+    }
+
+    .declaration-checkbox:hover {
+      border-color: var(--gray-300);
+    }
+
+    .declaration-checkbox input {
+      display: none;
+    }
+
+    .declaration-checkmark {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--gray-400);
+      border-radius: 6px;
+      position: relative;
+      flex-shrink: 0;
+      transition: var(--transition);
+      background: white;
+    }
+
+    .declaration-checkbox input:checked + .declaration-checkmark {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .declaration-checkmark::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+      width: 6px;
+      height: 12px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .declaration-checkbox input:checked + .declaration-checkmark::after {
+      opacity: 1;
+    }
+
+    .declaration-label {
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+
+    .declaration-note {
+      font-size: 0.9rem;
+      color: var(--gray-700);
+    }
+
+    /* Error Messages */
+    .error-message {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .error-message i {
+      font-size: 0.9rem;
+    }
+
+    /* Submit Button */
+    .submit-section {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--university-blue), var(--primary-dark));
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 18px 48px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .submit-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .submit-btn:hover::after {
+      left: 100%;
+    }
+
+    /* Loading Spinner */
+    .loading-spinner {
+      display: none;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--gray-200);
+      border-top-color: var(--university-blue);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Response Messages */
+    .response-message {
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      margin: 24px 0;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .response-success {
+      background-color: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+    }
+
+    .response-error {
+      background-color: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      color: var(--gray-600);
+      font-size: 0.9rem;
+      padding: 20px;
+      margin-top: 30px;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .footer a {
+      color: var(--university-blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Success Animation */
+    @keyframes successPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.02);
+      }
+    }
+
+    .success-animation {
+      animation: successPulse 0.5s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+      
+      .form-container {
+        padding: 25px 20px;
+      }
+      
+      .university-header h1 {
+        font-size: 2rem;
+      }
+      
+      .university-header h2 {
+        font-size: 1.3rem;
+      }
+      
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+      
+      .submit-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- University Header -->
+    <div class="university-header">
+      <h1>Jigjiga University</h1>
+      <h2>NGAT Exam Center Change Request</h2>
+      <div class="university-badge">
+        <i class="fas fa-graduation-cap"></i>
+        <span>Official Examination Management System</span>
+      </div>
+    </div>
+
+    <!-- Response Message -->
+    <div id="responseMessage" class="response-message"></div>
+
+    <!-- Main Form -->
+    <div class="form-container">
+      <form id="examCenterForm" novalidate>
+        <!-- Personal Information Section -->
+        <div class="form-section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div>
+              <div class="section-title">Student Information</div>
+              <div class="section-description">Please provide your personal details</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName" class="form-label required">
+                <i class="fas fa-user"></i> Full Name
+              </label>
+              <input type="text" id="fullName" name="fullName" class="form-input" 
+                     placeholder="Enter your full name as per university records" 
+                     maxlength="100" required>
+              <div class="error-message" id="fullNameError">
+                <i class="fas fa-exclamation-circle"></i> Please enter your full name (minimum 3 characters)
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="ngatUsername" class="form-label required">
+                <i class="fas fa-at"></i> NGAT Exam Username
+              </label>
+              <input type="text" id="ngatUsername" name="ngatUsername" class="form-input" 
+                     placeholder="Your NGAT examination username" 
+                     maxlength="50" required>
+              <div class="error-message" id="ngatUsernameError">
+                <i class="fas fa-exclamation-circle"></i> Please enter your NGAT username
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label required">
+                <i class="fas fa-venus-mars"></i> Gender
+              </label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <div class="radio-container" data-value="Male">
+                    <div class="radio-checkmark"></div>
+                    <span class="radio-label">Male</span>
+                  </div>
+                </div>
+                <div class="radio-option">
+                  <div class="radio-container" data-value="Female">
+                    <div class="radio-checkmark"></div>
+                    <span class="radio-label">Female</span>
+                  </div>
+                </div>
+              </div>
+              <input type="hidden" id="gender" name="gender" required>
+              <div class="error-message" id="genderError">
+                <i class="fas fa-exclamation-circle"></i> Please select your gender
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="phoneNumber" class="form-label required">
+                <i class="fas fa-phone"></i> Phone Number
+              </label>
+              <input type="tel" id="phoneNumber" name="phoneNumber" class="form-input" 
+                     placeholder="+251 XXX XXX XXX" 
+                     required>
+              <div class="error-message" id="phoneNumberError">
+                <i class="fas fa-exclamation-circle"></i> Please enter a valid phone number
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Center Information Section -->
+        <div class="form-section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-university"></i>
+            </div>
+            <div>
+              <div class="section-title">Exam Center Details</div>
+              <div class="section-description">Information about current and requested exam centers</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="previousCenter" class="form-label required">
+                <i class="fas fa-map-marker-alt"></i> Previous Exam Center
+              </label>
+              <select id="previousCenter" name="previousCenter" class="form-select" required>
+                <option value="">Select previous center</option>
+                <option value="Jigjiga University Main Campus">Jigjiga University Main Campus</option>
+                <option value="Jigjiga City Center">Jigjiga City Center</option>
+                <option value="Dire Dawa Center">Dire Dawa Center</option>
+                <option value="Harar Center">Harar Center</option>
+                <option value="Addis Ababa Center">Addis Ababa Center</option>
+                <option value="Other">Other (Specify in declaration)</option>
+              </select>
+              <div class="error-message" id="previousCenterError">
+                <i class="fas fa-exclamation-circle"></i> Please select your previous exam center
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="selectedCenter" class="form-label required">
+                <i class="fas fa-exchange-alt"></i> Requested Exam Center
+              </label>
+              <select id="selectedCenter" name="selectedCenter" class="form-select" required>
+                <option value="">Select requested center</option>
+                <option value="Jigjiga University Main Campus">Jigjiga University Main Campus</option>
+                <option value="Jigjiga City Center">Jigjiga City Center</option>
+                <option value="Dire Dawa Center">Dire Dawa Center</option>
+                <option value="Harar Center">Harar Center</option>
+                <option value="Addis Ababa Center">Addis Ababa Center</option>
+                <option value="Online Proctored Exam">Online Proctored Exam</option>
+              </select>
+              <div class="error-message" id="selectedCenterError">
+                <i class="fas fa-exclamation-circle"></i> Please select your requested exam center
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reason" class="form-label required">
+              <i class="fas fa-comment-alt"></i> Reason for Change Request
+            </label>
+            <textarea id="reason" name="reason" class="form-input" 
+                      placeholder="Please provide a detailed reason for requesting the exam center change..."
+                      rows="4" maxlength="500" required></textarea>
+            <div class="character-counter" id="reasonCount">
+              <span>0/500 characters</span>
+              <span>Minimum 20 characters required</span>
+            </div>
+            <div class="error-message" id="reasonError">
+              <i class="fas fa-exclamation-circle"></i> Please provide a valid reason (minimum 20 characters)
+            </div>
+          </div>
+        </div>
+
+        <!-- Declaration Section -->
+        <div class="declaration-section">
+          <div class="declaration-title">
+            <i class="fas fa-file-contract"></i>
+            Student Declaration
+          </div>
+          
+          <div class="declaration-text">
+            I hereby declare that the information provided in this form is true and accurate to the best of my knowledge. 
+            I understand that providing false information may result in disqualification from the examination. 
+            I acknowledge that exam center changes are subject to availability and approval by the examination committee. 
+            I agree to abide by all university rules and regulations regarding examinations.
+          </div>
+
+          <label class="declaration-checkbox">
+            <input type="checkbox" id="declaration" name="declaration" required>
+            <span class="declaration-checkmark"></span>
+            <div>
+              <div class="declaration-label">
+                I agree to the terms and conditions stated above
+              </div>
+              <div class="declaration-note">
+                This declaration is mandatory for processing your request
+              </div>
+            </div>
+          </label>
+          <div class="error-message" id="declarationError">
+            <i class="fas fa-exclamation-circle"></i> You must agree to the declaration to continue
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="submit-section">
+          <button type="submit" id="submitBtn" class="submit-btn">
+            <i class="fas fa-paper-plane"></i> Submit Change Request
+          </button>
+          <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p style="margin-top: 10px; color: var(--gray-600);">Submitting your request...</p>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p><i class="far fa-copyright"></i> 2024 Jigjiga University - Examination Office</p>
+      <p style="margin-top: 8px; font-size: 0.8rem;">
+        <i class="fas fa-lock"></i> Secure Form | 
+        <i class="fas fa-user-shield"></i> Privacy Protected | 
+        <i class="fas fa-clock"></i> Processed within 3-5 working days
+      </p>
+      <p style="margin-top: 8px; font-size: 0.75rem; color: var(--gray-500);">
+        For assistance, contact: examoffice@jju.edu.et | +251 XXX XXX XXX
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // CONFIGURATION - Update this with your deployed Apps Script URL
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwVqMsvrmtulFSzs_pYhmQ0c6jYZEkviUuSvtI3XBbFop3jVk9KZn0Jx67GC03lxZt3/exec';
+    
+    // DOM Elements
+    const form = document.getElementById('examCenterForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const responseMessage = document.getElementById('responseMessage');
+    const reasonTextarea = document.getElementById('reason');
+    const reasonCount = document.getElementById('reasonCount');
+    const declarationCheckbox = document.getElementById('declaration');
+    const genderRadioContainers = document.querySelectorAll('.radio-container');
+    const genderInput = document.getElementById('gender');
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', async () => {
+      console.log('📋 Exam Center Change Form Initializing...');
+      
+      // Set up event listeners
+      setupEventListeners();
+      
+      // Test endpoint connection
+      await testEndpointConnection();
+      
+      console.log('✅ Form Ready - Jigjiga University NGAT Exam Center Change');
+    });
+    
+    // Set up event listeners
+    function setupEventListeners() {
+      // Character counter for reason
+      reasonTextarea.addEventListener('input', updateCharacterCount);
+      
+      // Gender radio buttons
+      genderRadioContainers.forEach(container => {
+        container.addEventListener('click', () => {
+          const value = container.getAttribute('data-value');
+          genderRadioContainers.forEach(c => c.classList.remove('selected'));
+          container.classList.add('selected');
+          genderInput.value = value;
+          validateField('gender');
+        });
+      });
+      
+      // Real-time validation
+      const fields = ['fullName', 'ngatUsername', 'gender', 'phoneNumber', 'previousCenter', 'selectedCenter', 'reason'];
+      fields.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        if (field) {
+          field.addEventListener('blur', () => validateField(fieldId));
+          field.addEventListener('input', () => {
+            if (field.classList.contains('error')) {
+              validateField(fieldId);
+            }
+          });
+        }
+      });
+      
+      // Declaration checkbox
+      declarationCheckbox.addEventListener('change', () => validateField('declaration'));
+      
+      // Form submission
+      form.addEventListener('submit', handleSubmit);
+    }
+    
+    // Update character count
+    function updateCharacterCount() {
+      const length = reasonTextarea.value.length;
+      const percentage = Math.min((length / 500) * 100, 100);
+      
+      if (reasonCount) {
+        reasonCount.querySelector('span').textContent = `${length}/500 characters`;
+        const progressBar = reasonCount.nextElementSibling;
+        if (progressBar && progressBar.classList.contains('counter-progress')) {
+          progressBar.querySelector('.counter-fill').style.width = `${percentage}%`;
+          
+          // Update color based on length
+          if (length > 450) {
+            progressBar.querySelector('.counter-fill').style.backgroundColor = 'var(--warning)';
+          } else if (length > 500) {
+            progressBar.querySelector('.counter-fill').style.backgroundColor = 'var(--danger)';
+          } else {
+            progressBar.querySelector('.counter-fill').style.backgroundColor = 'var(--secondary)';
+          }
+        }
+        
+        // Auto-validate if content is long enough
+        if (length >= 20) {
+          validateField('reason');
+        }
+      }
+    }
+    
+    // Email validation helper
+    function validateEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+    
+    // Phone validation helper
+    function validatePhone(phone) {
+      // Accept various phone formats
+      const phoneRegex = /^[\+]?[0-9\s\-\(\)]{8,20}$/;
+      return phoneRegex.test(phone);
+    }
+    
+    // Validate a single field
+    function validateField(fieldId) {
+      let isValid = true;
+      let message = '';
+      
+      switch (fieldId) {
+        case 'fullName':
+          const nameField = document.getElementById('fullName');
+          const nameValue = nameField.value.trim();
+          if (!nameValue || nameValue.length < 3) {
+            isValid = false;
+            message = 'Full name must be at least 3 characters';
+          }
+          updateFieldUI(fieldId, isValid, message);
+          break;
+          
+        case 'ngatUsername':
+          const usernameField = document.getElementById('ngatUsername');
+          const usernameValue = usernameField.value.trim();
+          if (!usernameValue) {
+            isValid = false;
+            message = 'NGAT username is required';
+          }
+          updateFieldUI(fieldId, isValid, message);
+          break;
+          
+        case 'gender':
+          const genderValue = genderInput.value;
+          if (!genderValue) {
+            isValid = false;
+            message = 'Please select your gender';
+          }
+          updateFieldUI(fieldId, isValid, message);
+          break;
+          
+        case 'phoneNumber':
+          const phoneField = document.getElementById('phoneNumber');
+          const phoneValue = phoneField.value.trim();
+          if (!phoneValue) {
+            isValid = false;
+            message = 'Phone number is required';
+          } else if (!validatePhone(phoneValue)) {
+            isValid = false;
+            message = 'Please enter a valid phone number';
+          }
+          updateFieldUI(fieldId, isValid, message);
+          break;
+          
+        case 'previousCenter':
+          const prevCenterField = document.getElementById('previousCenter');
+          if (!prevCenterField.value) {
+            isValid = false;
+            message = 'Please select your previous exam center';
+          }
+          updateFieldUI(fieldId, isValid, message);
+          break;
+          
+        case 'selectedCenter':
+          const selectedCenterField = document.getElementById('selectedCenter');
+          if (!selectedCenterField.value) {
+            isValid = false;
+            message = 'Please select your requested exam center';
+          }
+          updateFieldUI(fieldId, isValid, message);
+          break;
+          
+        case 'reason':
+          const reasonField = document.getElementById('reason');
+          const reasonValue = reasonField.value.trim();
+          if (!reasonValue || reasonValue.length < 20) {
+            isValid = false;
+            message = 'Reason must be at least 20 characters';
+          } else if (reasonValue.length > 500) {
+            isValid = false;
+            message = 'Reason cannot exceed 500 characters';
+          }
+          updateFieldUI(fieldId, isValid, message);
+          break;
+          
+        case 'declaration':
+          if (!declarationCheckbox.checked) {
+            isValid = false;
+            message = 'You must agree to the declaration';
+          }
+          updateFieldUI(fieldId, isValid, message);
+          break;
+      }
+      
+      return isValid;
+    }
+    
+    // Update field UI based on validation
+    function updateFieldUI(fieldId, isValid, message) {
+      const field = document.getElementById(fieldId);
+      const errorElement = document.getElementById(fieldId + 'Error');
+      
+      if (!field && fieldId !== 'gender' && fieldId !== 'declaration') return;
+      
+      if (isValid) {
+        if (field) {
+          field.classList.remove('error');
+          field.classList.add('success');
+        }
+        if (errorElement) {
+          errorElement.style.display = 'none';
+        }
+      } else {
+        if (field) {
+          field.classList.remove('success');
+          field.classList.add('error');
+        }
+        if (errorElement) {
+          errorElement.textContent = message;
+          errorElement.style.display = 'flex';
+        }
+      }
+    }
+    
+    // Validate entire form
+    function validateForm() {
+      let isValid = true;
+      
+      ['fullName', 'ngatUsername', 'gender', 'phoneNumber', 'previousCenter', 'selectedCenter', 'reason', 'declaration'].forEach(fieldId => {
+        if (!validateField(fieldId)) {
+          isValid = false;
+        }
+      });
+      
+      return isValid;
+    }
+    
+    // Handle form submission
+    async function handleSubmit(event) {
+      event.preventDefault();
+      
+      // Validate form
+      if (!validateForm()) {
+        showResponse('Please fix the errors in the form.', 'error');
+        return;
+      }
+      
+      // Prepare form data
+      const formData = {
+        timestamp: new Date().toISOString(),
+        fullName: document.getElementById('fullName').value.trim(),
+        gender: genderInput.value,
+        ngatUsername: document.getElementById('ngatUsername').value.trim(),
+        phoneNumber: document.getElementById('phoneNumber').value.trim(),
+        previousCenter: document.getElementById('previousCenter').value,
+        selectedCenter: document.getElementById('selectedCenter').value,
+        reason: document.getElementById('reason').value.trim(),
+        declaration: declarationCheckbox.checked ? 'Accepted' : 'Not Accepted'
+      };
+      
+      // Show loading state
+      submitBtn.disabled = true;
+      loadingSpinner.style.display = 'block';
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+      
+      try {
+        // Submit to Google Apps Script
+        const response = await submitToGoogleAppsScript(formData);
+        
+        if (response.ok) {
+          showResponse('✅ Your exam center change request has been submitted successfully! You will receive a confirmation email.', 'success');
+          
+          // Reset form after success
+          setTimeout(() => {
+            form.reset();
+            genderRadioContainers.forEach(c => c.classList.remove('selected'));
+            genderInput.value = '';
+            updateCharacterCount();
+            showResponse('', 'success');
+          }, 5000);
+          
+          // Add success animation
+          document.querySelector('.form-container').classList.add('success-animation');
+          setTimeout(() => {
+            document.querySelector('.form-container').classList.remove('success-animation');
+          }, 500);
+        } else {
+          showResponse(`❌ ${response.error || 'Submission failed. Please try again.'}`, 'error');
+        }
+      } catch (error) {
+        console.error('Submission error:', error);
+        showResponse('❌ Network error. Please check your connection and try again.', 'error');
+      } finally {
+        // Reset loading state
+        submitBtn.disabled = false;
+        loadingSpinner.style.display = 'none';
+        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Change Request';
+      }
+    }
+    
+    // Submit data to Google Apps Script
+    async function submitToGoogleAppsScript(data) {
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'cors',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        return result;
+      } catch (error) {
+        console.log('JSON POST failed, trying FormData...', error);
+        
+        // Fallback to FormData
+        const formData = new FormData();
+        Object.keys(data).forEach(key => {
+          formData.append(key, data[key]);
+        });
+        
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          body: formData
+        });
+        
+        return await response.json();
+      }
+    }
+    
+    // Show response message
+    function showResponse(message, type) {
+      responseMessage.textContent = message;
+      responseMessage.className = `response-message response-${type}`;
+      responseMessage.style.display = 'flex';
+      
+      // Auto-hide error messages after 5 seconds
+      if (type === 'error') {
+        setTimeout(() => {
+          responseMessage.style.display = 'none';
+        }, 5000);
+      }
+    }
+    
+    // Test endpoint connection
+    async function testEndpointConnection() {
+      try {
+        const response = await fetch(`${https://script.google.com/macros/s/AKfycbwVqMsvrmtulFSzs_pYhmQ0c6jYZEkviUuSvtI3XBbFop3jVk9KZn0Jx67GC03lxZt3/exec}?test=true`);
+        const result = await response.json();
+        console.log('✅ Endpoint connection:', result.ok ? 'OK' : 'Failed');
+      } catch (error) {
+        console.warn('⚠️ Endpoint test failed:', error);
+      }
+    }
+  </script>
+</body>
+</html>
